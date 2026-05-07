@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Info</title>
+  <link rel="stylesheet" href="main.css" />
+  <link rel="icon" href="resources/images/wasp.png" type="image/png">
+</head>
+
+<body class="accountBody">
+
+  <script src="main.js"></script>
+
+  <script>
+    var confirms;
+    var indext = 0;
+
+    // --- Hardcoded user info ---
+    var email = "user@email.com";
+    var propic = "gojo.jpg";
+
+    // --- Hardcoded list of saved anime IDs (0-based indexes into animeData.animeList) ---
+    // Edit this array to add or remove saved anime
+    var arrAid = [0, 2, 5, 7];
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+      // Set profile picture and email
+      document.getElementById("profilepic").src = "resources/propic/" + propic;
+      document.getElementById("accountEmail").textContent = "Account: " + email;
+
+      // Collections toggle
+      var colTog = document.getElementById("Collections-toggle");
+      var colTogC = document.getElementById("cardListToggle");
+
+      colTog.addEventListener("click", function () {
+        if (indext == 0) {
+          colTogC.style.display = "block";
+          indext = 1;
+        } else {
+          colTogC.style.display = "none";
+          indext = 0;
+        }
+      });
+
+      previewCollectionCards();
+    });
+
+    function previewCollectionCards() {
+      var cardList = document.querySelector(".cardList");
+      cardList.innerHTML = "";
+
+      var list = animeData.animeList;
+
+      for (let i = 0; i < arrAid.length; i++) {
+        var permAids = arrAid[i];
+        var anime = list[permAids];
+
+        if (!anime) continue;
+
+        let CardContainer = document.createElement("div");
+        CardContainer.className = "animeCardContainer";
+
+        // Close / Delete button
+        let closeBtn = document.createElement("img");
+        closeBtn.className = "CcloseBtn";
+        closeBtn.id = permAids;
+        closeBtn.src = "resources/icons/cross.png";
+
+        closeBtn.addEventListener("click", (function (index, container) {
+          return function () {
+            confirms = confirm("Do you want to delete this?");
+            if (confirms == true) {
+              // Remove from local arrAid array
+              arrAid.splice(arrAid.indexOf(index), 1);
+              container.remove();
+            } else {
+              alert("Deletion cancelled.");
+            }
+          };
+        })(permAids, CardContainer));
+
+        // Card Image
+        let CardImage = document.createElement("div");
+        CardImage.className = "animeCardImage";
+
+        let img = document.createElement("img");
+        img.src = anime.image;
+        CardImage.appendChild(img);
+
+        // Card Info
+        let CardInfo = document.createElement("div");
+        CardInfo.className = "animeCardInfo";
+
+        let title = document.createElement("p");
+        title.textContent = anime.title;
+        title.id = anime.id;
+
+        let ep = document.createElement("p");
+        ep.textContent = "Episode " + anime.episodes;
+
+        CardInfo.appendChild(title);
+        CardInfo.appendChild(ep);
+
+        // Assemble card
+        CardContainer.appendChild(closeBtn);
+        CardContainer.appendChild(CardImage);
+        CardContainer.appendChild(CardInfo);
+        cardList.appendChild(CardContainer);
+      }
+    }
+  </script>
+
+  <div class="homeWrapper">
+    <a href="home.html"><img src="resources/icons/arrow-small-left.png" class="homeBtn"></a>
+  </div>
+
+  <div class="profile_pic">
+    <div class="profile_pic_wrappper">
+      <img src="" alt="Profile Picture" id="profilepic">
+    </div>
+  </div>
+
+  <div id="aHead">
+    <h2 id="accountEmail">Account: </h2>
+  </div>
+
+  <div id="bHead">
+    <h4 id="Collections-toggle">Collections</h4>
+  </div>
+
+  <div class="cardListBackground" id="cardListToggle">
+    <div class="cardList"></div>
+  </div>
+
+  <div class="logOutContainer">
+    <div class="logOut">
+      <a href="userlog.html">Logout</a>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categories</title>
+    <link rel="icon" href="resources/images/wasp.png" type="image/png">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background-color: #000;
+      }
+      .Home {
+        text-decoration: none;
+        color: rgba(255, 255, 255, 0.6);
+        transition: 0.3s;
+      }
+      .Home:hover {
+        color: white;
+        transition: 0.3s;
+      }
+      .homeBtn {
+        width: 30px;
+      }
+      input[type="button"] {
+        padding: 8px 14px;
+        margin: 4px;
+        border: none;
+        background-color: #222;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      input[type="button"]:hover {
+        background-color: #555;
+      }
+      .cardList {
+        margin-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+      }
+      .animeCardContainer {
+        width: 180px;
+        border: 1px solid #000;
+        border-radius: 8px;
+        overflow: hidden;
+        cursor: pointer;
+        background-color: #000;
+      }
+      .animeCardImage img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+      }
+      .animeCardInfo {
+        padding: 10px;
+        background-color: #000;
+      }
+      .textTitle {
+        display: block;
+        font-weight: bold;
+        text-decoration: none;
+        color: white;
+        margin-bottom: 5px;
+        transition: 0.3s;
+      }
+      .textTitle:hover {
+        color: #ff3c3c;
+        transition: 0.3s;
+      }
+      .animeCardInfo p {
+        margin: 0;
+        font-size: 14px;
+        color: #555;
+      }
+      .genreBox {
+        background-color: #111;
+        border: 1px solid #333;
+        padding: 15px;
+        border-radius: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+      .container {
+        display: flex;
+        justify-content: end;
+      }
+      .anime_info_container {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        z-index: 500000;
+        position: fixed;
+        background-color: rgba(0, 0, 0, 0.9);
+      }
+      .anime_info_wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 410px;
+        background-color: rgba(255, 0, 0, 0.1);
+        height: 410px;
+        border-radius: 10px;
+      }
+      .anime_info {
+        display: grid;
+        grid-template-columns: 70px 70px 70px 70px 70px;
+        grid-template-rows: 70px 70px 70px 70px 70px;
+        grid-template-areas:
+          "img  img title title title"
+          "img  img genre genre genre"
+          "img  img watch ep add"
+          "desc desc desc desc desc"
+          "desc desc desc desc desc";
+        gap: 10px;
+      }
+      #anime_info_image_holder {
+        background-color: black;
+        grid-area: img;
+        border: none;
+        border-radius: 10px;
+      }
+      #anime_info_image_holder img {
+        object-fit: cover;
+        display: block;
+        height: 100%;
+        width: 100%;
+        border-radius: 10px;
+      }
+      #anime_info_title_holder {
+        grid-area: title;
+        border: none;
+        display: flex;
+        color: white;
+        background-color: black;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+      }
+      #anime_info_genres_holder {
+        grid-area: genre;
+        border: none;
+        display: flex;
+        color: white;
+        justify-content: center;
+        background-color: black;
+        align-items: center;
+        border-radius: 10px;
+      }
+      #anime_info_addList {
+        grid-area: add;
+        display: flex;
+        justify-content: center;
+        background-color: black;
+        align-items: center;
+        border-radius: 10px;
+      }
+      #anime_info_addList img {
+        width: 40px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      #anime_info_addList img:hover {
+        transform: scale(1.2);
+        transition: 0.3s;
+      }
+      #anime_info_addList img:active {
+        transform: scale(0.9);
+        transition: 0.3s;
+      }
+      #anime_info_watchNow {
+        grid-area: watch;
+        border: none;
+        background-color: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+      }
+      #anime_info_watchNow img {
+        width: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      #anime_info_watchNow img:hover {
+        transform: scale(1.4);
+        transition: 0.3s;
+      }
+      #anime_info_watchNow img:active {
+        transform: scale(0.9);
+        transition: 0.1s;
+      }
+      #anime_info_episodes_holder {
+        grid-area: ep;
+        border: none;
+        color: white;
+        background-color: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+      }
+      #anime_info_description_holder {
+        grid-area: desc;
+        color: white;
+        border: none;
+        background-color: black;
+        overflow: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        padding: 10px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Anime Info Panel -->
+    <div class="anime_info_container" id="animeInfoContainer">
+      <div class="anime_info_wrapper">
+        <div class="anime_info">
+          <div id="anime_info_image_holder">
+            <img src="" id="animeInfoImg" />
+          </div>
+          <div id="anime_info_title_holder"></div>
+          <div id="anime_info_genres_holder"></div>
+          <div id="anime_info_watchNow">
+            <a>
+              <img src="resources/icons/play.png" id="watchNow" />
+            </a>
+          </div>
+          <div id="anime_info_addList">
+            <img src="resources/icons/plus.png" id="plus" />
+          </div>
+          <div id="anime_info_episodes_holder">
+            EP&nbsp;<p id="anime_info_episodes_number"></p>
+          </div>
+          <div id="anime_info_description_holder"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="home_wrapper">
+        <a href="home.html" class="Home">
+          <img src="resources/icons/arrow-small-left.png" class="homeBtn">
+        </a>
+      </div>
+    </div>
+
+    <div class="genreBox">
+      <input type="button" id="action"        value="Action" />
+      <input type="button" id="drama"         value="Drama" />
+      <input type="button" id="fantasy"       value="Fantasy" />
+      <input type="button" id="adventure"     value="Adventure" />
+      <input type="button" id="superhero"     value="Superhero" />
+      <input type="button" id="supernatural"  value="Supernatural" />
+      <input type="button" id="darkFantasy"   value="Dark Fantasy" />
+      <input type="button" id="scifi"         value="Sci-Fi" />
+      <input type="button" id="comedy"        value="Comedy" />
+      <input type="button" id="horror"        value="Horror" />
+      <input type="button" id="mystery"       value="Mystery" />
+      <input type="button" id="psychological" value="Psychological" />
+      <input type="button" id="sliceoflife"   value="Slice of Life" />
+      <input type="button" id="romance"       value="Romance" />
+      <input type="button" id="thriller"      value="Thriller" />
+      <input type="button" id="historical"    value="Historical" />
+    </div>
+
+    <h1 style="color: white">FILTER RESULT</h1>
+    <div class="cardList"></div>
+
+    <!-- Load animeData from main.js first -->
+    <script src="main.js"></script>
+
+    <script>
+      var aInfoCon       = document.getElementById("animeInfoContainer");
+      var cardList       = document.querySelector(".cardList");
+      var animeInfoC     = document.getElementById("animeInfoContainer");
+      var animeInfoTitleH       = document.getElementById("anime_info_title_holder");
+      var animeInfoImageH       = document.getElementById("animeInfoImg");
+      var animeInfoGenresH      = document.getElementById("anime_info_genres_holder");
+      var animeInfoEpisodeH     = document.getElementById("anime_info_episodes_number");
+      var animeInfoDescriptionH = document.getElementById("anime_info_description_holder");
+
+      var animeID;
+
+      // --- Show filtered cards by genre ---
+      function showAnimeCardByGenre(filter) {
+        cardList.innerHTML = "";
+
+        var list = animeData.animeList;
+
+        for (var i = 0; i < list.length; i++) {
+          if (!list[i].genre.includes(filter)) continue;
+
+          (function (index) {
+            let CardContainer = document.createElement("div");
+            CardContainer.className = "animeCardContainer";
+
+            // Card Image
+            let CardImage = document.createElement("div");
+            CardImage.className = "animeCardImage";
+
+            let img = document.createElement("img");
+            img.src = list[index].image;
+            CardImage.appendChild(img);
+
+            // Card Info
+            let CardInfo = document.createElement("div");
+            CardInfo.className = "animeCardInfo";
+
+            let title = document.createElement("p");
+            title.className = "textTitle";
+            title.textContent = list[index].title;
+
+            let ep = document.createElement("p");
+            ep.textContent = "Episode " + list[index].episodes;
+
+            CardInfo.appendChild(title);
+            CardInfo.appendChild(ep);
+
+            // Click: open info panel
+            CardContainer.addEventListener("click", function () {
+              animeID = index;
+
+              animeInfoC.style.display = "flex";
+              animeInfoTitleH.innerHTML  = list[animeID].title;
+              animeInfoImageH.src        = list[animeID].image;
+              animeInfoGenresH.innerHTML = list[animeID].genre.join(", ");
+              animeInfoEpisodeH.innerText = list[animeID].episodes;
+              animeInfoDescriptionH.innerHTML = list[animeID].description || "";
+
+              // Clone "Add to List" button to prevent stacked listeners
+              var addlist = document.getElementById("plus");
+              var freshAdd = addlist.cloneNode(true);
+              addlist.parentNode.replaceChild(freshAdd, addlist);
+              freshAdd.addEventListener("click", function () {
+                alert("Added \"" + list[index].title + "\" to your list!");
+              });
+
+              // Clone "Watch Now" button to prevent stacked listeners
+              var play = document.getElementById("watchNow");
+              var freshPlay = play.cloneNode(true);
+              play.parentNode.replaceChild(freshPlay, play);
+              freshPlay.addEventListener("click", function () {
+                window.location.href = "watchplatform.html?id=" + list[index].id;
+              });
+            });
+
+            // Assemble card
+            CardContainer.appendChild(CardImage);
+            CardContainer.appendChild(CardInfo);
+            cardList.appendChild(CardContainer);
+          })(i);
+        }
+      }
+
+      // --- Genre button listeners ---
+      var genreButtons = document.querySelectorAll(".genreBox input[type='button']");
+      genreButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          showAnimeCardByGenre(btn.value);
+        });
+      });
+
+      // --- Close info panel on backdrop click ---
+      aInfoCon.addEventListener("click", function (e) {
+        if (e.target === aInfoCon) {
+          aInfoCon.style.display = "none";
+        }
+      });
+    </script>
+
+  </body>
+</html>
